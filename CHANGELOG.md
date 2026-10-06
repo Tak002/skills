@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0 - 2026-10-06
+
+- `cdp-browser` 추가: 원격 디버깅 포트를 연 브라우저를 전용 프로필(`--profile`, 기본 `p<포트>`)로 띄우고 `list`·`tabs`·`open`·`stop`·`profiles` 로 관리한다. 같은 프로필이 이미 떠 있으면 그 인스턴스를 돌려주고, 포트·프로필 충돌과 "포트 없이 열린 프로필"은 거부한다. 종료는 CDP `Browser.close`. `scripts/cdp.py`(표준 라이브러리, WebSocket 클라이언트 내장), 단위 테스트 15개. 붙는 방법·함정은 `reference.md`.
+
 ## 0.5.0 - 2026-10-01
 
 - `make-goal` 추가: 이루고 싶은 것을 Claude Code `/goal` 조건문·Codex goal objective 로 만든다. `scripts/check_goal.py` 가 제품과 같은 방식으로 길이를 세고(기본 4,000자. Claude 는 UTF-16, Codex 는 문자 수) 형식을 검사하며, 넘치거나 오류가 있으면 압축 사다리로 고쳐 최대 5회 다시 검사하고, 그래도 넘치면 런처 + 명세 파일로 나눈다. 작성 기준은 `reference.md`, 나쁜 예 → 좋은 예 6종은 `examples.md`.

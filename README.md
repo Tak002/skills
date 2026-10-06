@@ -49,6 +49,7 @@ npx skills@latest add Tak002/skills --skill example-skill
 | [notion-export](skills/notion-export/SKILL.md) | Notion 페이지를 하위 페이지·인라인 DB 행(속성 표 포함)·이미지·첨부까지 재귀적으로 Markdown 파일 트리로 저장한다. 공개 페이지는 토큰 없이, 비공개 페이지는 브라우저(Chrome/Edge)에서 DevTools Protocol 로 꺼낸 `token_v2` 로. `--exclude`/`--max-pages`/`--resume` 지원. Node 22+, `npm install` 필요. |
 | [make-goal](skills/make-goal/SKILL.md) | 이루고 싶은 것을 받아 Claude Code `/goal` 조건문(또는 Codex goal objective)으로 만든다. 프로젝트의 테스트·빌드 명령을 읽어 "끝난 상태 + 확인 명령 → 기대값 + 게이밍 차단 제약 + BLOCKED/STOPPED 종료 절" 을 채우고, `scripts/check_goal.py` 로 길이(기본 4,000자)·형식을 검사해 넘치면 다시 만든다. 그래도 넘치면 런처 + 명세 파일로 나눈다. Python 3.10+, 외부 패키지 없음. |
 | [make-worktree](skills/make-worktree/SKILL.md) | 메인 작업 폴더가 바쁠 때 git worktree 로 옆에 작업별 일회용 폴더 `<repo>.wt/<slug>` 를 만들고 지금 세션을 그리로 옮긴다. 끝나면 worktree 안에서 base 동기화 → 검증 → 상황에 맞는 방식(PR·직접 push·로컬 병합·자체 절차) 추천 후 확인 → 합치고 지운다. 메인 체크아웃은 건드리지 않는다. "서브트리" 라고 불러도 git subtree 가 아니라 이 스킬이다. Python 3.10+, 외부 패키지 없음. |
+| [cdp-browser](skills/cdp-browser/SKILL.md) | 원격 디버깅 포트(CDP)를 연 브라우저 창을 전용 프로필로 띄운다. 사용자가 그 창에서 로그인하면 에이전트가 Playwright `connect_over_cdp`·원시 CDP 로 붙어 API·네트워크·쿠키(HttpOnly 포함)를 분석한다. 포트·프로필 단위로 여러 개 동시(9222, 9223…), 목록·탭·새 탭·종료·프로필 관리. Brave→Chrome→Edge 자동 선택. Python 3.10+, 외부 패키지 없음. |
 
 ## 새 스킬 추가
 
