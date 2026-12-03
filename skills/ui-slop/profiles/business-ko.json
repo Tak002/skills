@@ -1,0 +1,18 @@
+{
+  "name": "business-ko",
+  "about": "업무 문서 말투. 구어 동사·명사를 업무 말로, 요청은 '~해 주세요', 확인은 '-하시겠습니까?'. 소비자 앱처럼 '~하세요'가 맞는 곳에서는 e-request·e-confirm 규칙을 빼고 쓴다.",
+  "rules": [
+    {"id": "v-select", "category": "casual-verb", "pattern": "고르(세요|십시오|고|면|기)|골라", "suggest": "선택"},
+    {"id": "v-input", "category": "casual-verb", "pattern": "(넣으|적으)(세요|십시오)|적어 주세요|넣어 주세요|넣(은|습니다|기)|적지 않아도", "suggest": "입력해 주세요"},
+    {"id": "v-delete", "category": "casual-verb", "pattern": "지우(기|세요|면|고)|지웠습니다|지워", "suggest": "삭제"},
+    {"id": "v-change", "category": "casual-verb", "pattern": "바꿨습니다|바꿉니다|바꾸(세요|기)|바뀌었습니다|바꿈", "suggest": "변경했습니다"},
+    {"id": "v-create", "category": "casual-verb", "pattern": "만들었습니다|만듭니다|만들(기|면|지)", "suggest": "생성"},
+    {"id": "v-see", "category": "casual-verb", "pattern": "(봅니다|모아 봅니다|볼 수 있습니다)[.]?$", "suggest": "조회합니다·확인합니다"},
+    {"id": "v-receive", "category": "casual-verb", "pattern": "들어온|들어왔", "suggest": "접수된"},
+    {"id": "n-now", "category": "casual-verb", "pattern": "(^|\\s)지금 [가-힣]", "suggest": "현재"},
+    {"id": "n-look", "category": "casual-verb", "pattern": "보이는 모습|모습$", "suggest": "화면·미리보기"},
+    {"id": "n-tell", "category": "casual-verb", "pattern": "말씀해 주세요|말해 주세요", "suggest": "문의해 주세요"},
+    {"id": "e-request", "category": "polite-ending", "pattern": "(하세요|입력하세요|선택하세요|확인하세요)[.]?$", "suggest": "~해 주세요"},
+    {"id": "e-confirm", "category": "polite-ending", "pattern": "할까요\\?$", "suggest": "-하시겠습니까?"}
+  ]
+}
