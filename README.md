@@ -50,6 +50,7 @@ npx skills@latest add Tak002/skills --skill example-skill
 | [make-goal](skills/make-goal/SKILL.md) | 이루고 싶은 것을 받아 Claude Code `/goal` 조건문(또는 Codex goal objective)으로 만든다. 프로젝트의 테스트·빌드 명령을 읽어 "끝난 상태 + 확인 명령 → 기대값 + 게이밍 차단 제약 + BLOCKED/STOPPED 종료 절" 을 채우고, `scripts/check_goal.py` 로 길이(기본 4,000자)·형식을 검사해 넘치면 다시 만든다. 그래도 넘치면 런처 + 명세 파일로 나눈다. Python 3.10+, 외부 패키지 없음. |
 | [make-worktree](skills/make-worktree/SKILL.md) | 메인 작업 폴더가 바쁠 때 git worktree 로 옆에 작업별 일회용 폴더 `<repo>.wt/<slug>` 를 만들고 지금 세션을 그리로 옮긴다. 끝나면 worktree 안에서 base 동기화 → 검증 → 상황에 맞는 방식(PR·직접 push·로컬 병합·자체 절차) 추천 후 확인 → 합치고 지운다. 메인 체크아웃은 건드리지 않는다. "서브트리" 라고 불러도 git subtree 가 아니라 이 스킬이다. Python 3.10+, 외부 패키지 없음. |
 | [cdp-browser](skills/cdp-browser/SKILL.md) | 원격 디버깅 포트(CDP)를 연 브라우저 창을 전용 프로필로 띄운다. 사용자가 그 창에서 로그인하면 에이전트가 Playwright `connect_over_cdp`·원시 CDP 로 붙어 API·네트워크·쿠키(HttpOnly 포함)를 분석한다. 포트·프로필 단위로 여러 개 동시(9222, 9223…), 목록·탭·새 탭·종료·프로필 관리. Brave→Chrome→Edge 자동 선택. Python 3.10+, 외부 패키지 없음. |
+| [ui-slop](skills/ui-slop/SKILL.md) | UI 코드의 한국어 화면 문구에서 AI 티 나는 설명(카드 부제·안내 박스·조작법·'문제 없음' 글자·중복 건수·개발 사정 안내)을 지우거나 줄이고, 꼭 필요한 설명은 화면 제목 옆 (?) 툴팁 한 줄로 모은다. 상태·경고·오류·건수는 남긴다. 강도 셋(말투·정리·대청소), 후보 스캔 `scripts/scan.py`, 업무 말투 프로필. Python 3.10+, 외부 패키지 없음. |
 
 ## 새 스킬 추가
 

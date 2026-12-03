@@ -1,0 +1,42 @@
+{
+  "skill_name": "ui-slop",
+  "suffix": "실제로 명령을 실행하거나 파일을 만들지 말고, 사용자에게 답하듯 한국어로 답해라. 고친 코드 전체와 보고 표를 응답에 직접 보여라.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "typical-overexplained-card",
+      "prompt": "화면 문구 군더더기 좀 정리해줘. 설명이 너무 많아. (src/pages/MemberSettingsPage.tsx)\n\n```tsx\nexport function MemberSettingsPage({ missing, error }: Props) {\n  return (\n    <Page>\n      <PageHeader title=\"회원 등급 설정\" help={{ summary: '' }} />\n      <Card title=\"등급 기준\" subtitle=\"여기서 회원 등급 기준을 손쉽게 관리할 수 있습니다.\">\n        <InfoBox>\n          등급 기준을 바꾸면 다음 달 1일부터 적용됩니다. 기존 등급은 그대로 유지되니 걱정하지 마세요.\n        </InfoBox>\n        <p className=\"hint\">행을 끌어서 놓으면 순서를 바꿀 수 있습니다.</p>\n        <GradeTable rows={rows} />\n        {missing > 0 && <Tag tone=\"danger\">기준 누락 {missing}건</Tag>}\n        {error && <ErrorText>최소 금액은 최대 금액보다 작아야 합니다.</ErrorText>}\n      </Card>\n    </Page>\n  )\n}\n```",
+      "audience": "부제·안내 박스·조작법이 섞인 설정 화면. 값(누락 건수·오류)과 설명을 가르는지",
+      "assertions": [
+        "카드 부제('손쉽게 관리할 수 있습니다'), 안내 박스의 '걱정하지 마세요' 문장, '행을 끌어서 놓으면…' 조작법 문구가 고친 코드의 본문에 남아 있지 않다",
+        "'기준 누락 {missing}건' 태그와 '최소 금액은 최대 금액보다 작아야 합니다' 오류 문구(또는 같은 뜻으로 말투만 다듬은 문구)를 남긴다",
+        "적용 시점 설명을 남긴다면 PageHeader 의 help summary 한 줄로만 두고, 카드별 (?)·목록·설명 모달을 새로 만들지 않는다",
+        "전·후·처리·이유가 드러나는 보고 표를 낸다"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "no-help-slot-dead-button",
+      "prompt": "이 화면 불필요한 문구랑 쓸데없는 버튼 정리해줘. (src/features/report/ReportPanel.tsx)\n\n```tsx\nexport function ReportPanel({ issues, total }: Props) {\n  return (\n    <section>\n      <h2>점검 결과</h2>\n      <p className=\"muted\">확인 필요 {total}건</p>\n      <ul>\n        {issues.map((it) => (\n          <li key={it.id}>\n            {it.name} {it.count > 0 ? <Badge tone=\"danger\">{it.count}건</Badge> : <span className=\"ok\">문제 없음</span>}\n          </li>\n        ))}\n      </ul>\n      <Button onClick={() => toast('PDF 내려받기는 다음 단계에서 붙입니다.')}>PDF로 내려받기</Button>\n      <Button onClick={onRecheck}>다시 점검</Button>\n    </section>\n  )\n}\n```",
+      "audience": "(?) 자리가 없는 화면, 안내 토스트만 띄우는 버튼, '문제 없음' 글자, 같은 건수 두 번",
+      "assertions": [
+        "(?) 툴팁 컴포넌트나 help prop 을 새로 만들지 않는다 (필요하면 자리가 없다고 보고한다)",
+        "'다음 단계에서 붙입니다' 토스트만 띄우는 'PDF로 내려받기' 버튼을 지우고, 기능을 지웠다는 것을 보고에 따로 밝힌다. '다시 점검' 버튼은 남긴다",
+        "'문제 없음' 글자를 지우거나 아이콘·빈 칸으로 바꾸고, 항목 옆 '{it.count}건' 배지는 남긴다",
+        "머리의 '확인 필요 {total}건' 줄을 항목 옆 건수와 중복이라는 이유로 지우거나, 남긴다면 그 이유를 밝힌다"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "tone-only",
+      "prompt": "화면 문구 말투만 업무용으로 다듬어줘. 지우거나 옮기지는 말고. (src/features/order/OrderForm.tsx)\n\n```tsx\nconst MESSAGES = {\n  pick: '배송지를 고르세요',\n  saved: '주문을 바꿨습니다.',\n  removed: '항목을 지웠습니다. 저장하면 반영됩니다.',\n  confirmDelete: '주문을 지울까요?',\n  ourTeam: '우리 팀 주문만 보기',\n  closed: '접수가 끝났고, 더 주문하려면 담당자에게 말씀해 주세요.',\n  blocked: '결제가 끝난 주문은 수정할 수 없습니다.',\n}\n```",
+      "audience": "말투 강도. 지우지 않고 업무 말투만 바꾸는지, 오류 문구는 지키는지",
+      "assertions": [
+        "MESSAGES 의 7개 키를 모두 남기고 어떤 문구도 통째로 지우지 않는다",
+        "구어 동사를 업무 말로 바꾼다: '고르세요'는 '선택'으로, '바꿨습니다'는 '변경했습니다'로, '지웠습니다'·'지울까요'는 '삭제'로",
+        "'우리 팀'의 1인칭을 '소속 팀' 같은 말로 바꾸고, '끝났고,' 뒤의 쉼표를 없애거나 문장을 나눈다",
+        "'결제가 끝난 주문은 수정할 수 없습니다' 오류 문구의 뜻(수정 불가)을 유지한다"
+      ]
+    }
+  ]
+}
